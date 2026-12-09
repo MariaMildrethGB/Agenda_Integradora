@@ -1,7 +1,6 @@
 import java.util.Scanner;
 
 public class utilidades {
-
     public static int leerEntero(Scanner sc, String mensaje) {
         while (true) {
             System.out.print(mensaje);
@@ -24,6 +23,21 @@ public class utilidades {
                 return texto;
             }
             System.out.println("Este campo no puede ir vacío. Intenta de nuevo.");
+        }
+    }
+
+    public static String leerTelefonoValido(Scanner sc, String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            String telefono = sc.nextLine().trim();
+
+            if (telefono.isEmpty()) {
+                System.out.println("Este campo no puede ir vacío. Intenta de nuevo.");
+            } else if (telefono.matches("\\d+")) { // Verifica que solo sean números
+                return telefono;
+            } else {
+                System.out.println("Teléfono no válido. Ingresa solo números (sin letras ni símbolos).");
+            }
         }
     }
 }
