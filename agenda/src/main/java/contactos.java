@@ -17,7 +17,7 @@ public class contactos {
         System.out.println("\n--- REGISTRAR CONTACTO ---");
         String nombre = utilidades.leerTextoObligatorio(sc, "Nombre: ");
         String apellidos = utilidades.leerTextoObligatorio(sc, "Apellidos: ");
-        String telefono = utilidades.leerTextoObligatorio(sc, "Teléfono: ");
+        String telefono = utilidades.leerTelefonoValido(sc, "Teléfono: ");
         String correo = utilidades.leerTextoObligatorio(sc, "Correo: ");
         String direccion = utilidades.leerTextoObligatorio(sc, "Dirección: ");
 
@@ -85,7 +85,7 @@ public class contactos {
 
         String nuevoNombre = utilidades.leerTextoObligatorio(sc, "Nuevo nombre (" + matrizContactos[fila][0] + "): ");
         String nuevosApellidos = utilidades.leerTextoObligatorio(sc, "Nuevos apellidos (" + matrizContactos[fila][1] + "): ");
-        String nuevoTelefono = utilidades.leerTextoObligatorio(sc, "Nuevo teléfono (" + matrizContactos[fila][2] + "): ");
+        String nuevoTelefono = utilidades.leerTelefonoValido(sc, "Nuevo teléfono (" + matrizContactos[fila][2] + "): ");
         String nuevoCorreo = utilidades.leerTextoObligatorio(sc, "Nuevo correo (" + matrizContactos[fila][3] + "): ");
         String nuevaDireccion = utilidades.leerTextoObligatorio(sc, "Nueva dirección (" + matrizContactos[fila][4] + "): ");
 
@@ -127,6 +127,9 @@ public class contactos {
         System.out.println("Contacto eliminado.");
     }
 
+
+
+
     private boolean existeContactoDuplicado(String nombre, String apellidos, String telefono, String correo, int filaIgnorada) {
         String nomLimpio = nombre.trim().toLowerCase();
         String apeLimpio = apellidos.trim().toLowerCase();
@@ -151,6 +154,7 @@ public class contactos {
         }
         return false;
     }
+
 
     private void imprimirFila(int fila) {
         System.out.println("Fila [" + fila + "] -> " +
